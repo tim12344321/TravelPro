@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>TravelPro — туры под ключ</title>
+  <meta name="description" content="TravelPro — туры под ключ: подбор маршрута, бронирование, документы и поддержка 24/7. Пакеты Базовый/Комфорт/Премиум." />
+
+  <meta property="og:title" content="TravelPro — туры под ключ" />
+  <meta property="og:description" content="Подбор тура, бронирование, документы и поддержка 24/7. Выбирай тур и оставляй заявку." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="img/og.jpg" />
+  <meta property="og:url" content="" />
+
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#home">TravelPro</a>
+
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#why">Почему мы</a></li>
+      <li><a href="#how">Как работаем</a></li>
+      <li><a href="#search">Поиск</a></li>
+      <li><a href="#tours">Туры</a></li>
+      <li><a href="#packages">Пакеты</a></li>
+      <li><a href="#calc">Калькулятор</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#footer">Контакты</a></li>
+    </ul>
+
+    <button id="themeToggle" class="theme-btn" type="button">☀️</button>
+  </div>
+
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header id="home" class="hero parallax reveal">
+  <div class="hero-inner">
+    <h1>Путешествуй легко</h1>
+    <p>Туры под ключ, поддержка 24/7, лучшие маршруты</p>
+    <div class="hero-actions">
+      <a class="btn" href="#search">Найти тур</a>
+      <a class="btn ghost" href="tours.html">Все туры</a>
+    </div>
+  </div>
+</header>
+
+<section id="why" class="section reveal">
+  <div class="container">
+    <h2>Почему мы</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">✈️</div>
+        <h3>Туры под ключ</h3>
+        <p>Перелёт, жильё, маршрут и поддержка в одном пакете.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛡️</div>
+        <h3>Надёжно</h3>
+        <p>Проверенные партнёры и прозрачные условия.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">⏱️</div>
+        <h3>24/7</h3>
+        <p>Помогаем до, во время и после поездки.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">⭐</div>
+        <h3>Лучшие маршруты</h3>
+        <p>Подбираем места и активности под твой стиль отдыха.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">💳</div>
+        <h3>Понятные цены</h3>
+        <p>Фиксированные пакеты без сюрпризов.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📄</div>
+        <h3>Документы</h3>
+        <p>Подскажем по визам и страховке.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section reveal">
+  <div class="container">
+    <h2>Как мы работаем</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Выбор тура</h3>
+        <p>Подбираем страны, даты и бюджет.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Оплата</h3>
+        <p>Бронируем и подтверждаем детали.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Документы</h3>
+        <p>Помогаем с визой и страховкой.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Поездка</h3>
+        <p>Поддержка 24/7 во время путешествия.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="search" class="section reveal">
+  <div class="container">
+    <h2>Поиск тура</h2>
+
+    <form class="search-form" id="searchForm">
+      <input type="text" id="qWhere" placeholder="Куда (например, Япония)" />
+      <input type="date" id="qWhen" />
+      <input type="number" id="qBudget" placeholder="Бюджет ($)" min="0" />
+
+      <select id="fCountry">
+        <option value="">Страна (любая)</option>
+        <option value="Франция">Франция</option>
+        <option value="Япония">Япония</option>
+        <option value="Исландия">Исландия</option>
+      </select>
+
+      <select id="fNights">
+        <option value="">Длительность (любая)</option>
+        <option value="5">5 ночей</option>
+        <option value="7">7 ночей</option>
+        <option value="10">10 ночей</option>
+      </select>
+
+      <select id="fPrice">
+        <option value="">Цена (любая)</option>
+        <option value="1000">до 1000$</option>
+        <option value="1500">до 1500$</option>
+        <option value="2000">до 2000$</option>
+      </select>
+
+      <button type="submit">Показать</button>
+      <button type="button" class="ghost-btn" id="resetFilters">Сброс</button>
+    </form>
+
+    <div class="muted" id="searchInfo"></div>
+  </div>
+</section>
+
+<section id="tours" class="section reveal">
+  <div class="container">
+    <div class="section-head">
+      <h2>Туры</h2>
+      <a class="link" href="tours.html">Смотреть все →</a>
+    </div>
+
+    <div class="shop-grid" id="tourGrid">
+
+      <article class="tour-card" data-country="Франция" data-price="1200" data-nights="7">
+        <img loading="lazy" width="1200" height="800" src="img/france.jpg" alt="">
+        <div class="tour-body">
+          <div class="tour-top">
+            <h3>Париж + Ницца</h3>
+            <div class="rating">4.8 ★</div>
+          </div>
+          <div class="tour-meta">
+            <span>7 ночей</span>
+            <span>Вылет: Вильнюс</span>
+          </div>
+          <div class="tour-inc">
+            <span>Отель</span><span>Трансфер</span><span>Гид</span>
+          </div>
+          <div class="tour-bottom">
+            <div class="tour-price">1200$</div>
+            <a class="book-btn" href="#form" data-tour="Франция">Забронировать</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tour-card" data-country="Япония" data-price="1800" data-nights="10">
+        <img loading="lazy" width="1200" height="800" src="img/japan.jpg" alt="">
+        <div class="tour-body">
+          <div class="tour-top">
+            <h3>Токио + Киото</h3>
+            <div class="rating">4.9 ★</div>
+          </div>
+          <div class="tour-meta">
+            <span>10 ночей</span>
+            <span>Вылет: Вильнюс</span>
+          </div>
+          <div class="tour-inc">
+            <span>Отель</span><span>JR Pass</span><span>Экскурсии</span>
+          </div>
+          <div class="tour-bottom">
+            <div class="tour-price">1800$</div>
+            <a class="book-btn" href="#form" data-tour="Япония">Забронировать</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tour-card" data-country="Исландия" data-price="1500" data-nights="7">
+        <img loading="lazy" width="1200" height="800" src="img/iceland.jpg" alt="">
+        <div class="tour-body">
+          <div class="tour-top">
+            <h3>Кольцо острова</h3>
+            <div class="rating">4.7 ★</div>
+          </div>
+          <div class="tour-meta">
+            <span>7 ночей</span>
+            <span>Вылет: Вильнюс</span>
+          </div>
+          <div class="tour-inc">
+            <span>Авто</span><span>Отель</span><span>Водопады</span>
+          </div>
+          <div class="tour-bottom">
+            <div class="tour-price">1500$</div>
+            <a class="book-btn" href="#form" data-tour="Исландия">Забронировать</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="packages" class="section reveal">
+  <div class="container">
+    <h2>Пакеты</h2>
+
+    <div class="packages">
+      <div class="package">
+        <div class="badge">Базовый</div>
+        <div class="price">+0%</div>
+        <ul class="list">
+          <li>Подбор тура</li>
+          <li>Бронирование отеля</li>
+          <li>Чек-лист поездки</li>
+          <li>Поддержка в чате</li>
+        </ul>
+        <a class="pkg-btn" href="#form" data-package="Базовый">Выбрать</a>
+      </div>
+
+      <div class="package popular">
+        <div class="badge">Комфорт</div>
+        <div class="price">+15%</div>
+        <ul class="list">
+          <li>Всё из “Базовый”</li>
+          <li>Перелёт + трансфер</li>
+          <li>Маршрут на каждый день</li>
+          <li>Поддержка 24/7</li>
+        </ul>
+        <a class="pkg-btn" href="#form" data-package="Комфорт">Выбрать</a>
+      </div>
+
+      <div class="package">
+        <div class="badge">Премиум</div>
+        <div class="price">+30%</div>
+        <ul class="list">
+          <li>Всё из “Комфорт”</li>
+          <li>Личный менеджер</li>
+          <li>Лучшие экскурсии</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a class="pkg-btn" href="#form" data-package="Премиум">Выбрать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calc" class="section reveal">
+  <div class="container">
+    <h2>Калькулятор стоимости</h2>
+
+    <div class="calc">
+      <div class="calc-row">
+        <label>Тур</label>
+        <select id="calcTour">
+          <option value="1200">Франция — 1200$</option>
+          <option value="1800">Япония — 1800$</option>
+          <option value="1500">Исландия — 1500$</option>
+        </select>
+      </div>
+
+      <div class="calc-row">
+        <label>Пакет</label>
+        <select id="calcPack">
+          <option value="1">Базовый</option>
+          <option value="1.15">Комфорт (+15%)</option>
+          <option value="1.3">Премиум (+30%)</option>
+        </select>
+      </div>
+
+      <div class="calc-row">
+        <label>Людей</label>
+        <input type="number" id="calcPeople" value="1" min="1" />
+      </div>
+
+      <div class="calc-row">
+        <label>Страховка</label>
+        <select id="calcIns">
+          <option value="0">Без страховки</option>
+          <option value="50">Стандарт (+50$)</option>
+          <option value="120">Премиум (+120$)</option>
+        </select>
+      </div>
+
+      <div class="calc-result">
+        <div>Итого:</div>
+        <div class="sum" id="calcSum">—</div>
+      </div>
+
+      <button class="btn wide" id="calcToForm" type="button">Перенести в заявку</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section reveal">
+  <div class="container">
+    <h2>FAQ</h2>
+
+    <div class="faq">
+      <button class="faq-q" type="button">Нужна ли виза?</button>
+      <div class="faq-a">
+        Зависит от страны. Мы подскажем требования и список документов.
+      </div>
+
+      <button class="faq-q" type="button">Как оплатить?</button>
+      <div class="faq-a">
+        Оплата по договору. Доступны разные способы оплаты (карта/перевод).
+      </div>
+
+      <button class="faq-q" type="button">Можно ли вернуть?</button>
+      <div class="faq-a">
+        Да, условия зависят от партнёров (отель/авиабилеты). Поможем оформить возврат.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="section reveal">
+  <div class="container">
+    <h2>Отзывы</h2>
+
+    <div class="review-slider">
+      <button class="rev-btn" id="revPrev" type="button">‹</button>
+
+      <div class="review-track" id="reviewTrack">
+        <div class="review-card active">
+          <div class="review-top">
+            <img class="avatar" loading="lazy" width="120" height="120" src="img/ava1.jpg" alt="">
+            <div>
+              <div class="name">Максим</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <p>Организация на высоте, всё понятно и без стресса.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <img class="avatar" loading="lazy" width="120" height="120" src="img/ava2.jpg" alt="">
+            <div>
+              <div class="name">Серый</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <p>Маршрут был отличный, поддержка отвечала быстро.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <img class="avatar" loading="lazy" width="120" height="120" src="img/ava3.jpg" alt="">
+            <div>
+              <div class="name">Иоанна</div>
+              <div class="stars">★★★★☆</div>
+            </div>
+          </div>
+          <p>Очень понравилось! Уже планируем следующую поездку.</p>
+        </div>
+      </div>
+
+      <button class="rev-btn" id="revNext" type="button">›</button>
+    </div>
+
+    <div class="dots" id="revDots"></div>
+  </div>
+</section>
+
+<section id="map" class="section reveal">
+  <div class="container">
+    <h2>Карта мира</h2>
+    <iframe class="map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html"></iframe>
+  </div>
+</section>
+
+<section id="form" class="section reveal">
+  <div class="container">
+    <h2>Оставить заявку</h2>
+
+    <form class="booking-form" id="bookingForm">
+      <input type="text" name="name" placeholder="Имя" required>
+      <input type="email" name="email" placeholder="Email" required>
+
+      <select name="tour" id="tourSelect" required>
+        <option value="">Выберите тур</option>
+        <option value="Франция">Франция</option>
+        <option value="Япония">Япония</option>
+        <option value="Исландия">Исландия</option>
+      </select>
+
+      <input type="text" name="package" id="packageInput" placeholder="Пакет" readonly>
+      <input type="text" name="price" id="priceInput" placeholder="Стоимость (из калькулятора)" readonly>
+
+      <button type="submit">Отправить</button>
+
+      <div class="orders-link">
+        <a class="link" href="thanks.html">Посмотреть сохранённые заявки →</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">TravelPro</div>
+        <p class="footer-text">Тур-агентство: маршруты, бронирования, поддержка 24/7.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Контакты</div>
+        <p class="footer-text">Email: travelpro@mail.com</p>
+        <p class="footer-text">Тел: +7 (900) 000-00-00</p>
+      </div>
+
+      <div>
+        <div class="footer-title">График</div>
+        <p class="footer-text">Пн–Пт: 10:00–19:00</p>
+        <p class="footer-text">Сб–Вс: 11:00–16:00</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Соцсети</div>
+        <div class="social">
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="VK">VK</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="#">Политика конфиденциальности</a>
+      <span>© 2026 TravelPro</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button">↑</button>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3 id="popupTitle">Готово</h3>
+    <p id="popupText">Сообщение</p>
+    <button type="button" onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

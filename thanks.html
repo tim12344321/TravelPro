@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Спасибо — TravelPro</title>
+  <meta name="description" content="Сохранённые заявки TravelPro (LocalStorage)." />
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html#home">TravelPro</a>
+      <a class="link" href="index.html#form">← Назад к форме</a>
+    </div>
+    <div class="progress" id="progress"></div>
+  </nav>
+
+  <main class="section" style="padding-top:110px">
+    <div class="container">
+      <h2>Сохранённые заявки</h2>
+      <div class="muted">Хранятся в браузере (LocalStorage). На другом устройстве их не будет.</div>
+
+      <div class="orders" id="orders"></div>
+
+      <button class="btn" id="clearOrders" type="button" style="margin-top:14px">Очистить заявки</button>
+    </div>
+  </main>
+
+  <script>
+    const ordersWrap = document.getElementById("orders");
+    const clearBtn = document.getElementById("clearOrders");
+    const progress = document.getElementById("progress");
+
+    function render(){
+      const all = JSON.parse(localStorage.getItem("orders") || "[]");
+      if(!all.length){
+        ordersWrap.innerHTML = '<div class="calc" style="text-align:center">Заявок пока нет</div>';
+        return;
+      }
+      ordersWrap.innerHTML = all.slice().reverse().map(o => `
+        <div class="calc" style="margin-top:12px">
+          <div><b>Имя:</b> ${o.name || "-"}</div>
+          <div><b>Email:</b> ${o.email || "-"}</div>
+          <div><b>Тур:</b> ${o.tour || "-"}</div>
+          <div><b>Пакет:</b> ${o.package || "-"}</div>
+          <div><b>Стоимость:</b> ${o.price || "-"}</div>
+          <div class="muted"><b>Время:</b> ${new Date(o.time).toLocaleString()}</div>
+        </div>
+      `).join("");
+    }
+
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem("orders");
+      render();
+    });
+
+    function updateP(){
+      const doc=document.documentElement;
+      const h=doc.scrollHeight-doc.clientHeight;
+      const p=h>0?(doc.scrollTop/h)*100:0;
+      progress?.style.setProperty("--p", `${p}%`);
+    }
+    window.addEventListener("scroll", updateP, {passive:true});
+    updateP();
+
+    render();
+  </script>
+</body>
+</html>

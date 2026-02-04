@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Туры — TravelPro</title>
+  <meta name="description" content="Все туры TravelPro — направления, цены, длительность и бронирование." />
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html#home">TravelPro</a>
+      <a class="link" href="index.html#tours">← На главную</a>
+    </div>
+    <div class="progress" id="progress"></div>
+  </nav>
+
+  <main class="section" style="padding-top:110px">
+    <div class="container">
+      <div class="section-head">
+        <h2>Все туры</h2>
+        <a class="link" href="index.html#search">Фильтры →</a>
+      </div>
+
+      <div class="shop-grid">
+        <article class="tour-card">
+          <img loading="lazy" width="1200" height="800" src="img/france.jpg" alt="">
+          <div class="tour-body">
+            <div class="tour-top">
+              <h3>Париж + Ницца</h3>
+              <div class="rating">4.8 ★</div>
+            </div>
+            <div class="tour-meta"><span>7 ночей</span><span>Вылет: Вильнюс</span></div>
+            <div class="tour-inc"><span>Отель</span><span>Трансфер</span><span>Гид</span></div>
+            <div class="tour-bottom"><div class="tour-price">1200$</div><a class="book-btn" href="index.html#form">Забронировать</a></div>
+          </div>
+        </article>
+
+        <article class="tour-card">
+          <img loading="lazy" width="1200" height="800" src="img/japan.jpg" alt="">
+          <div class="tour-body">
+            <div class="tour-top">
+              <h3>Токио + Киото</h3>
+              <div class="rating">4.9 ★</div>
+            </div>
+            <div class="tour-meta"><span>10 ночей</span><span>Вылет: Вильнюс</span></div>
+            <div class="tour-inc"><span>Отель</span><span>JR Pass</span><span>Экскурсии</span></div>
+            <div class="tour-bottom"><div class="tour-price">1800$</div><a class="book-btn" href="index.html#form">Забронировать</a></div>
+          </div>
+        </article>
+
+        <article class="tour-card">
+          <img loading="lazy" width="1200" height="800" src="img/iceland.jpg" alt="">
+          <div class="tour-body">
+            <div class="tour-top">
+              <h3>Кольцо острова</h3>
+              <div class="rating">4.7 ★</div>
+            </div>
+            <div class="tour-meta"><span>7 ночей</span><span>Вылет: Вильнюс</span></div>
+            <div class="tour-inc"><span>Авто</span><span>Отель</span><span>Водопады</span></div>
+            <div class="tour-bottom"><div class="tour-price">1500$</div><a class="book-btn" href="index.html#form">Забронировать</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const progress = document.getElementById("progress");
+    function updateP(){
+      const doc=document.documentElement;
+      const h=doc.scrollHeight-doc.clientHeight;
+      const p=h>0?(doc.scrollTop/h)*100:0;
+      progress?.style.setProperty("--p", `${p}%`);
+    }
+    window.addEventListener("scroll", updateP, {passive:true});
+    updateP();
+  </script>
+</body>
+</html>
